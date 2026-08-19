@@ -1,0 +1,129 @@
+media:
+  - name: images
+    label: Imágenes
+    input: assets/uploads
+    output: /assets/uploads
+
+content:
+  - name: posts
+    label: Muro · Entradas
+    type: file
+    path: data/posts.json
+    format: json
+    list: true
+    fields:
+      - name: slug
+        label: URL interna
+        type: string
+        required: true
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Fecha
+        type: date
+        required: true
+      - name: category
+        label: Categoría
+        type: string
+      - name: excerpt
+        label: Bajada
+        type: text
+      - name: image
+        label: Imagen cuadrada
+        type: image
+        required: false
+      - name: published
+        label: Publicada
+        type: boolean
+      - name: body
+        label: Contenido
+        type: rich-text
+        options:
+          format: html
+          media: images
+          path: assets/uploads/blog
+          rename: true
+
+  - name: creative
+    label: Habitación creativa
+    type: file
+    path: data/creative.json
+    format: json
+    list: true
+    fields:
+      - name: kicker
+        label: Etiqueta
+        type: string
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Descripción
+        type: text
+      - name: items
+        label: Servicios
+        type: string
+        list: true
+
+  - name: editorial
+    label: Habitación editorial
+    type: file
+    path: data/editorial.json
+    format: json
+    list: true
+    fields:
+      - name: kicker
+        label: Etiqueta
+        type: string
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Descripción
+        type: text
+      - name: items
+        label: Servicios
+        type: string
+        list: true
+
+  - name: site
+    label: Datos de La Casa Violeta
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: siteTitle
+        label: Nombre
+        type: string
+      - name: email
+        label: Correo
+        type: string
+      - name: whatsappUrl
+        label: Enlace directo de WhatsApp
+        type: string
+      - name: instagramUrl
+        label: Enlace de Instagram
+        type: string
+      - name: instagramLabel
+        label: Texto de Instagram
+        type: string
+      - name: googleReviewUrl
+        label: Enlace de reseñas de Google
+        type: string
+      - name: creativeIntro
+        label: Introducción — Habitación creativa
+        type: text
+      - name: editorialIntro
+        label: Introducción — Habitación editorial
+        type: text
+      - name: gardenIntro
+        label: Introducción — Muro
+        type: text
+
+settings:
+  commit:
+    message: "Actualización de contenido desde Pages CMS"
